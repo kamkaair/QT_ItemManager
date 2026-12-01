@@ -64,9 +64,10 @@ std::array<std::pair<QString, int>, 54> characters = {{
 }};
 
 void MainWindow::receiveEntry(Entry* inEntry) {
-    Listing* newEntry = new Listing(inEntry->characterName, inEntry->seenAmount);
+    Listing* newEntry = new Listing(inEntry->characterName);
     QObject::connect(newEntry, &Listing::sendListing, this, &MainWindow::deleteListing);
     selectFormlayout->addRow(newEntry); // Testing with index 0
+    listingVec.push_back(newEntry);
 }
 
 void MainWindow::deleteListing(Listing* inList) {
@@ -84,6 +85,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
         Entry* newEntry = new Entry(characters[i].first, characters[i].second);
         QObject::connect(newEntry, &Entry::sendEntry, this, &MainWindow::receiveEntry);
 
+        entryMap.insert({characters[i].first, newEntry});
         mainFormlayout->addRow(newEntry);
     }
 }
@@ -91,5 +93,29 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
 MainWindow::~MainWindow()
 {
     delete ui;
+}
+
+
+void MainWindow::on_pushButton_clicked()
+{
+    for(auto& l : listingVec) {
+        //auto found = std::find()
+        auto find = entryMap.find(l->characterName);
+        if(find == entryMap.end()) {
+            std::cout << "Entry not found" << std::endl;
+            continue;
+        }
+
+        Entry* foundEntry = find->second;
+        foundEntry->updateSeenAmount(foundEntry->seenAmount + l->txtAmount->text().toInt());
+        std::cout << "Debug: " << foundEntry->seenAmount + l->addSeenAmount << std::endl;
+
+
+        //auto findl = std::find(listingVec.begin(), listingVec.end(), l);
+        //if(findl != listingVec.end())
+            //listingVec.erase(findl);
+        selectFormlayout->removeRow(l);
+        listingVec.clear();
+    }
 }
 

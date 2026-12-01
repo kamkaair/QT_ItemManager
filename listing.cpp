@@ -3,14 +3,13 @@
 #include <QLabel>
 #include <QPushButton>
 #include <QCheckBox>
-#include <QTextEdit>
 #include <iostream>
 
-Listing::Listing(QString charName, int inAmountSeen)
-    : characterName(charName), seenAmount(inAmountSeen)
+Listing::Listing(QString charName) : characterName(charName)
 {
     QHBoxLayout* newHLayout = new QHBoxLayout(this);
     newHLayout->setContentsMargins(0, 0, 0, 0); // Left, top, right, bottom spacing
+    newHLayout->setAlignment(Qt::AlignTop);
 
     // Push button
     QCheckBox *checkBox = new QCheckBox();
@@ -22,13 +21,13 @@ Listing::Listing(QString charName, int inAmountSeen)
     newHLayout->addWidget(checkBox);
 
     // Character name label
-    QLabel *labelName = new QLabel();
-    labelName->setText(charName);
+    QLabel *labelName = new QLabel(charName);
+    //labelName->setText(charName);
     newHLayout->addWidget(labelName);
 
     // Amont of times seen label
-    QTextEdit *txtAmount = new QTextEdit();
-    txtAmount->setText(QString::number(0));
+    txtAmount = new QLineEdit(QString::number(addSeenAmount));
+    //txtAmount->setText(QString::number(0));
     txtAmount->setFixedWidth(100);
     txtAmount->setFixedHeight(25);
     newHLayout->addWidget(txtAmount);

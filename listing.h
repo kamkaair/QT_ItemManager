@@ -5,15 +5,17 @@
 
 #include <QWidget>
 #include <QMouseEvent>
+#include <QLineEdit>
 
 class Listing : public QWidget
 {
     Q_OBJECT
 public:
-    Listing(QString charName, int inAmountSeen);
+    Listing(QString charName);
 
     QString characterName;
-    unsigned int seenAmount = 0;
+    unsigned int addSeenAmount = 0;
+    QLineEdit* txtAmount;
 
 signals:
     void sendListing(Listing* inList);

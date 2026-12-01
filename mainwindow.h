@@ -25,9 +25,14 @@ private slots:
     void receiveEntry(Entry* inEntry);
     void deleteListing(Listing* inList);
 
+    void on_pushButton_clicked();
+
 private:
     QFormLayout* mainFormlayout;
     QFormLayout* selectFormlayout;
+
+    std::vector<Listing*> listingVec;
+    std::map<QString, Entry*> entryMap;
 
     Ui::MainWindow *ui;
 };
