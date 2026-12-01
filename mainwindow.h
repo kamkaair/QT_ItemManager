@@ -21,14 +21,14 @@ public:
     ~MainWindow();
 
 private slots:
-    void receiveEntry(Entry& inEntry);
+    void receiveEntry(Entry* inEntry);
 
 private:
     QFormLayout* mainFormlayout;
     QFormLayout* selectFormlayout;
 
-    std::vector<Entry*> mainEntries;
-    std::vector<Entry*> selectedEntries;
+    //std::vector<Entry*> mainEntries;
+    //std::vector<Entry*> selectedEntries;
     Ui::MainWindow *ui;
 };
 #endif // MAINWINDOW_H

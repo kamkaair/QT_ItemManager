@@ -4,10 +4,11 @@
 #include <QPushButton>
 #include <iostream>
 
-Entry::Entry(QString charName, int inAmountSeen, int inIndex) : characterName(charName), seenAmount(inAmountSeen), index(inIndex)
+Entry::Entry(QString charName, int inAmountSeen)
+    : characterName(charName), seenAmount(inAmountSeen)
 {
-    newHLayout = new QHBoxLayout();
-    QLabel *labelName = new QLabel();
+    QHBoxLayout* newHLayout = new QHBoxLayout(this);
+    newHLayout->setContentsMargins(0, 0, 0, 5); // Left, top, right, bottom spacing
 
     // Push button
     QPushButton *pushButton = new QPushButton();
@@ -17,6 +18,7 @@ Entry::Entry(QString charName, int inAmountSeen, int inIndex) : characterName(ch
     newHLayout->addWidget(pushButton);
 
     // Character name label
+    QLabel *labelName = new QLabel();
     labelName->setText(charName);
     newHLayout->addWidget(labelName);
 
@@ -38,12 +40,11 @@ bool Entry::eventFilter(QObject *obj, QEvent *event)
     if (event->type() == QEvent::MouseButtonPress) {
         QMouseEvent *mouseEvent = static_cast<QMouseEvent*>(event);
         if(mouseEvent->button() == Qt::LeftButton) {
-            qDebug() << "Mouse press on child at: " << mouseEvent->pos() << " - " << index;
-            emit sendEntry(*this);
+            qDebug() << "Mouse press on a widget: " << characterName;
+            emit sendEntry(this);
 
             // Return false to let the event continue propagating to the child widget itself.
             // Return true to stop it here.
-            //return false;
             return true;
         }
     }

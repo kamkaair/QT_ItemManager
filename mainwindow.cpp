@@ -63,19 +63,17 @@ std::array<std::pair<QString, int>, 54> characters = {{
     {"Zenyatta", 0},
 }};
 
-void MainWindow::receiveEntry(Entry& inEntry) {
-    // Test stuff
-    //Entry* newEntry = new Entry("Palli", 25, 0);
-    //selectFormlayout->insertRow(0, newEntry->getHLayout()); // Testing with index 0
-    //selectedEntries.push_back(&newEntry);
+void MainWindow::receiveEntry(Entry* inEntry) {
+    /*int row = -1;
+    mainFormlayout->getWidgetPosition(inEntry, &row, nullptr);*/
 
-    selectFormlayout->insertRow(0, inEntry.getHLayout()); // Testing with index 0
-    selectedEntries.push_back(&inEntry);
+    selectFormlayout->insertRow(0, inEntry); // Testing with index 0
+    //selectedEntries.push_back(inEntry);
+    qDebug() << selectFormlayout->children();
 
-    mainFormlayout->removeRow(inEntry.getIndex());
-    mainEntries.erase(mainEntries.begin() + inEntry.getIndex());
-
-    std::cout << "received entry: " << inEntry.getIndex() << std::endl;
+    /*mainFormlayout->takeRow(row);
+    mainEntries.erase(mainEntries.begin() + row);
+    std::cout << "row: " << row << std::endl;*/
 }
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWindow)
@@ -85,12 +83,13 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     selectFormlayout = new QFormLayout(ui->scrollAreaWidgetContentSelect);
 
     for(int i = 0; i < characters.size(); i++) {
-        Entry* newEntry = new Entry(characters[i].first, characters[i].second, i);
+        Entry* newEntry = new Entry(characters[i].first, characters[i].second);
 
         QObject::connect(newEntry, &Entry::sendEntry, this, &MainWindow::receiveEntry);
 
-        mainFormlayout->insertRow(i, newEntry->getHLayout());
-        mainEntries.push_back(newEntry);
+        mainFormlayout->insertRow(i, newEntry);
+        //mainFormlayout->addRow(newEntry);
+        //mainEntries.push_back(newEntry);
     }
 }
 
