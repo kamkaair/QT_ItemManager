@@ -10,11 +10,13 @@ CONFIG += c++17
 
 SOURCES += \
     entry.cpp \
+    listing.cpp \
     main.cpp \
     mainwindow.cpp
 
 HEADERS += \
     entry.h \
+    listing.h \
     mainwindow.h
 
 FORMS += \

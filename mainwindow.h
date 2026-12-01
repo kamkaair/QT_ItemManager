@@ -7,6 +7,7 @@
 
 #include <vector>
 #include <entry.h>
+#include <listing.h>
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -22,13 +23,12 @@ public:
 
 private slots:
     void receiveEntry(Entry* inEntry);
+    void deleteListing(Listing* inList);
 
 private:
     QFormLayout* mainFormlayout;
     QFormLayout* selectFormlayout;
 
-    //std::vector<Entry*> mainEntries;
-    //std::vector<Entry*> selectedEntries;
     Ui::MainWindow *ui;
 };
 #endif // MAINWINDOW_H

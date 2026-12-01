@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>377</width>
+    <width>589</width>
     <height>210</height>
    </rect>
   </property>
@@ -30,7 +30,7 @@
           <rect>
            <x>0</x>
            <y>0</y>
-           <width>178</width>
+           <width>284</width>
            <height>129</height>
           </rect>
          </property>
@@ -47,7 +47,7 @@
           <rect>
            <x>0</x>
            <y>0</y>
-           <width>177</width>
+           <width>283</width>
            <height>129</height>
           </rect>
          </property>
@@ -63,7 +63,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>377</width>
+     <width>589</width>
      <height>17</height>
     </rect>
    </property>

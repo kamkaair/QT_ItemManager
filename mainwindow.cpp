@@ -9,18 +9,18 @@
 std::array<std::pair<QString, int>, 54> characters = {{
     {"Ana", 0},
     {"Anran", 0},
-    {"Ashe", 0},
+    {"Ashe", 4},
     {"Baptiste", 0},
-    {"Bastion", 0},
+    {"Bastion", 6},
     {"Brigitte", 0},
     {"Cassidy", 0},
     {"D.MON", 0},
-    {"D.VA", 0},
+    {"D.VA", 2},
     {"Doctrine", 0},
     {"Domina", 0},
     {"Doomfist", 0},
     {"Echo", 0},
-    {"Emre", 0},
+    {"Emre", 7},
     {"Freja", 0},
     {"Genji", 0},
     {"Hanzo", 0},
@@ -64,16 +64,14 @@ std::array<std::pair<QString, int>, 54> characters = {{
 }};
 
 void MainWindow::receiveEntry(Entry* inEntry) {
-    /*int row = -1;
-    mainFormlayout->getWidgetPosition(inEntry, &row, nullptr);*/
+    Listing* newEntry = new Listing(inEntry->characterName, inEntry->seenAmount);
+    QObject::connect(newEntry, &Listing::sendListing, this, &MainWindow::deleteListing);
+    selectFormlayout->addRow(newEntry); // Testing with index 0
+}
 
-    selectFormlayout->insertRow(0, inEntry); // Testing with index 0
-    //selectedEntries.push_back(inEntry);
-    qDebug() << selectFormlayout->children();
-
-    /*mainFormlayout->takeRow(row);
-    mainEntries.erase(mainEntries.begin() + row);
-    std::cout << "row: " << row << std::endl;*/
+void MainWindow::deleteListing(Listing* inList) {
+    qDebug() << "Deleted listing: " << inList->characterName;
+    selectFormlayout->removeRow(inList);
 }
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWindow)
@@ -84,12 +82,9 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
 
     for(int i = 0; i < characters.size(); i++) {
         Entry* newEntry = new Entry(characters[i].first, characters[i].second);
-
         QObject::connect(newEntry, &Entry::sendEntry, this, &MainWindow::receiveEntry);
 
-        mainFormlayout->insertRow(i, newEntry);
-        //mainFormlayout->addRow(newEntry);
-        //mainEntries.push_back(newEntry);
+        mainFormlayout->addRow(newEntry);
     }
 }
 

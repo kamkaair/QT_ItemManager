@@ -12,15 +12,14 @@ class Entry : public QWidget
 public:
     Entry(QString charName, int inAmountSeen);
 
+    QString characterName;
+    unsigned int seenAmount = 0;
+
 signals:
     void sendEntry(Entry* inEntry);
 
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
-
-private:   
-    QString characterName;
-    unsigned int seenAmount = 0;
 };
 
 #endif // ENTRY_H
