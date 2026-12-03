@@ -2,7 +2,7 @@
 
 #include <iostream>
 
-Entry::Entry(QString charName, unsigned int inAmountSeen, unsigned int inID)
+Entry::Entry(const QString& charName, const unsigned int& inAmountSeen, const unsigned int& inID)
     : characterName(charName), seenAmount(inAmountSeen), ID(inID)
 {
     QHBoxLayout* newHLayout = new QHBoxLayout(this);

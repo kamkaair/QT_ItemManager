@@ -13,7 +13,7 @@ class Entry : public QWidget
 {
     Q_OBJECT
 public:
-    Entry(QString charName, unsigned int inAmountSeen, unsigned int inID);
+    Entry(const QString& charName, const unsigned int& inAmountSeen, const unsigned int& inID);
 
     QString characterName;
     unsigned int seenAmount = 0;

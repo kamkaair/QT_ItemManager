@@ -6,7 +6,9 @@
 #include <QFormLayout>
 
 #include <vector>
+
 #include <entry.h>
+#include <readfile.h>
 #include <listing.h>
 
 QT_BEGIN_NAMESPACE
@@ -34,6 +36,8 @@ private:
 
     std::vector<Entry*> entryVec;
     std::vector<Listing*> listingVec;
+
+    ReadFile* newFile;
 
     Listing* findListing(Entry* matEntry) {
         auto find = std::find_if(listingVec.begin(), listingVec.end(), [this, matEntry](Listing* inListing) {

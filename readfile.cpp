@@ -4,7 +4,9 @@
 #include <QDebug>
 
 // https://qt.developpez.com/doc/5.15/qfile/
-ReadFile::ReadFile(const QString& inFileName) : fileName(inFileName) {}
+ReadFile::ReadFile(const QString& inFileName) : fileName(inFileName) {
+    readCSV();
+}
 
 void ReadFile::readCSV() {
     QFile file(fileName);
@@ -20,12 +22,16 @@ void ReadFile::readCSV() {
     }
 }
 
-void ReadFile::writeCSV() {
+void ReadFile::writeCSV(std::vector<Entry*>& inEntries) {
     QFile file(fileName);
     if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
         return;
 
     QTextStream out(&file);
+    for(Entry* entry : inEntries) {
+        out << entry->characterName << ',' << entry->seenAmount << '\n';
+    }
+
     //out << "Anna,30,Tampere\n";
     file.close();
 }
