@@ -14,7 +14,7 @@ public:
     Listing(QString charName, unsigned int inID);
 
     QString characterName;
-    unsigned int addSeenAmount = 0;
+    unsigned int addSeenAmount = 1;
     unsigned int ID = 0;
 
     QLineEdit* txtAmount;

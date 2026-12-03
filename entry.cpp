@@ -33,12 +33,12 @@ Entry::Entry(QString charName, unsigned int inAmountSeen, unsigned int inID)
 
     // Event filters for all of the elements. The signal should come everywhere from the widget
     //pushButton->installEventFilter(this);
-    labelName->installEventFilter(this);
-    labelNumber->installEventFilter(this);
+    //labelName->installEventFilter(this);
+    //labelNumber->installEventFilter(this);
 }
 
 // https://runebook.dev/en/docs/qt/qwidget/mousePressEvent
-bool Entry::eventFilter(QObject *obj, QEvent *event)
+/*bool Entry::eventFilter(QObject *obj, QEvent *event)
 {
     if (event->type() == QEvent::MouseButtonPress) {
         QMouseEvent *mouseEvent = static_cast<QMouseEvent*>(event);
@@ -52,4 +52,4 @@ bool Entry::eventFilter(QObject *obj, QEvent *event)
         }
     }
     return QObject::eventFilter(obj, event);
-}
+}*/

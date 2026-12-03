@@ -22,7 +22,6 @@ public:
     ~MainWindow();
 
 private slots:
-    void receiveEntry(Entry* inEntry);
     void deleteListing(Listing* inList);
     void AddEntry(Entry* inEntry);
     void MinusEntry(Entry* inEntry);
@@ -33,8 +32,6 @@ private:
     QFormLayout* mainFormlayout;
     QFormLayout* selectFormlayout;
 
-    //std::vector<Listing*> listingVec;
-    //std::map<QString, Entry*> entryMap;
     std::vector<Entry*> entryVec;
     std::vector<Listing*> listingVec;
 

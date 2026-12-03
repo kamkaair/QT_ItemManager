@@ -28,12 +28,11 @@ public:
     }
 
 signals:
-    void sendEntry(Entry* inEntry);
     void plusEntry(Entry* inEntry);
     void minusEntry(Entry* inEntry);
 
-protected:
-    bool eventFilter(QObject *watched, QEvent *event) override;
+/*protected:
+    bool eventFilter(QObject *watched, QEvent *event) override;*/
 
 private:
     QLabel* labelNumber;

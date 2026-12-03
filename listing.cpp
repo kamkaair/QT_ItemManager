@@ -13,8 +13,6 @@ Listing::Listing(QString charName, unsigned int inID) : characterName(charName),
 
     // Push button
     QCheckBox *checkBox = new QCheckBox();
-    //pushButton->setFixedWidth(100);
-    //pushButton->setText("Create");
     checkBox->setChecked(true);
     checkBox->setDisabled(true);
     //pushButton->setStyleSheet("background-color: green");
@@ -22,12 +20,10 @@ Listing::Listing(QString charName, unsigned int inID) : characterName(charName),
 
     // Character name label
     QLabel *labelName = new QLabel(charName);
-    //labelName->setText(charName);
     newHLayout->addWidget(labelName);
 
     // Amont of times seen label
     txtAmount = new QLineEdit(QString::number(addSeenAmount));
-    //txtAmount->setText(QString::number(0));
     txtAmount->setFixedWidth(100);
     txtAmount->setFixedHeight(25);
     newHLayout->addWidget(txtAmount);
@@ -43,7 +39,7 @@ bool Listing::eventFilter(QObject *obj, QEvent *event)
 {
     if (event->type() == QEvent::MouseButtonPress) {
         QMouseEvent *mouseEvent = static_cast<QMouseEvent*>(event);
-        if(mouseEvent->button() == Qt::LeftButton) {
+        if(mouseEvent->button() == Qt::RightButton) {
             qDebug() << "Mouse press on a widget: " << characterName;
             emit sendListing(this);
 
