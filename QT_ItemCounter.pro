@@ -12,12 +12,14 @@ SOURCES += \
     entry.cpp \
     listing.cpp \
     main.cpp \
-    mainwindow.cpp
+    mainwindow.cpp \
+    readfile.cpp
 
 HEADERS += \
     entry.h \
     listing.h \
-    mainwindow.h
+    mainwindow.h \
+    readfile.h
 
 FORMS += \
     mainwindow.ui

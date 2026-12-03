@@ -1,5 +1,6 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include "readfile.h"
 
 #include <array>
 #include <iostream>
@@ -64,21 +65,21 @@ std::array<std::pair<QString, int>, 54> characters = {{
 }};
 
 void MainWindow::AddEntry(Entry* inEntry) {
-    Listing* foundListing = findListing(inEntry);
-    if(foundListing != nullptr) {
-        QLineEdit* editPtr = foundListing->txtAmount;
+    Listing* newListing = findListing(inEntry);
+    if(newListing != nullptr) {
+        QLineEdit* editPtr = newListing->txtAmount;
         int newNumber = editPtr->text().toInt() + 1;
         editPtr->setText(QString::number(newNumber));
 
         return;
     }
 
-    Listing* newListing = new Listing(inEntry->characterName, inEntry->ID);
+    newListing = new Listing(inEntry->characterName, inEntry->ID);
     QObject::connect(newListing, &Listing::sendListing, this, &MainWindow::deleteListing);
 
-    selectFormlayout->addRow(newListing); // Testing with index 0
+    selectFormlayout->addRow(newListing);
     listingVec.push_back(newListing);
-    std::cout << "Plus pressed: " << inEntry->characterName.toStdString() << std::endl;
+    //std::cout << "Plus pressed: " << inEntry->characterName.toStdString() << std::endl;
 }
 
 void MainWindow::MinusEntry(Entry* inEntry) {
@@ -95,7 +96,7 @@ void MainWindow::MinusEntry(Entry* inEntry) {
 }
 
 void MainWindow::deleteListing(Listing* inList) {
-    qDebug() << "Deleted listing: " << inList->characterName;
+    //qDebug() << "Deleted listing: " << inList->characterName;
     selectFormlayout->removeRow(inList);
     auto find = std::find(listingVec.begin(), listingVec.end(), inList);
     if(find != listingVec.end())
@@ -107,6 +108,10 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     ui->setupUi(this);
     mainFormlayout = new QFormLayout(ui->scrollAreaWidgetContent);
     selectFormlayout = new QFormLayout(ui->scrollAreaWidgetContentSelect);
+
+    const QString fileName = "x";
+    ReadFile newFile(fileName);
+    newFile.readCSV();
 
     for(int i = 0; i < characters.size(); i++) {
         Entry* newEntry = new Entry(characters[i].first, characters[i].second, i);
