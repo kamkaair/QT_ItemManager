@@ -11,10 +11,12 @@ class Listing : public QWidget
 {
     Q_OBJECT
 public:
-    Listing(QString charName);
+    Listing(QString charName, unsigned int inID);
 
     QString characterName;
     unsigned int addSeenAmount = 0;
+    unsigned int ID = 0;
+
     QLineEdit* txtAmount;
 
 signals:

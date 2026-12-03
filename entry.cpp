@@ -2,8 +2,8 @@
 
 #include <iostream>
 
-Entry::Entry(QString charName, int inAmountSeen)
-    : characterName(charName), seenAmount(inAmountSeen)
+Entry::Entry(QString charName, unsigned int inAmountSeen, unsigned int inID)
+    : characterName(charName), seenAmount(inAmountSeen), ID(inID)
 {
     QHBoxLayout* newHLayout = new QHBoxLayout(this);
     newHLayout->setContentsMargins(0, 0, 0, 5); // Left, top, right, bottom spacing

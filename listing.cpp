@@ -5,7 +5,7 @@
 #include <QCheckBox>
 #include <iostream>
 
-Listing::Listing(QString charName) : characterName(charName)
+Listing::Listing(QString charName, unsigned int inID) : characterName(charName), ID(inID)
 {
     QHBoxLayout* newHLayout = new QHBoxLayout(this);
     newHLayout->setContentsMargins(0, 0, 0, 0); // Left, top, right, bottom spacing
