@@ -30,6 +30,10 @@ private slots:
 
     void on_pushButton_clicked();
 
+    void on_sortNumeric_clicked();
+
+    void on_SortAlphabetic_clicked();
+
 private:
     QFormLayout* mainFormlayout;
     QFormLayout* selectFormlayout;
@@ -38,6 +42,8 @@ private:
     std::vector<Listing*> listingVec;
 
     ReadFile* newFile;
+
+    void sortEntries(std::function<bool(const Entry* a, const Entry* b)> sortFunc);
 
     Listing* findListing(Entry* matEntry) {
         auto find = std::find_if(listingVec.begin(), listingVec.end(), [this, matEntry](Listing* inListing) {

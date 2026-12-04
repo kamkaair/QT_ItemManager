@@ -4,9 +4,6 @@
 #include <array>
 #include <iostream>
 
-// Double-braces required in C++11 prior to (seemed to be needed in this case)
-// https://en.cppreference.com/cpp/container/array
-
 void MainWindow::AddEntry(Entry* inEntry) {
     Listing* newListing = findListing(inEntry);
     if(newListing != nullptr) {
@@ -46,6 +43,25 @@ void MainWindow::deleteListing(Listing* inList) {
         listingVec.erase(find);
 }
 
+void MainWindow::sortEntries(std::function<bool(const Entry* a, const Entry* b)> sortFunc) {
+    for(int i = 0; i < entryVec.size(); i++)
+        mainFormlayout->takeRow(0);
+
+    /*std::sort(entryVec.begin(), entryVec.end(), [](const Entry* a, const Entry* b)
+    { return a->seenAmount > b->seenAmount; });*/
+    std::sort(entryVec.begin(), entryVec.end(), sortFunc);
+
+    for(int i = 0; i < entryVec.size(); i++)
+        mainFormlayout->addRow(entryVec[i]);
+
+    // TODO: either reorganize or delete UI entries
+    // TODO: std::sort
+    //sort(arr, arr + n, greater<int>());
+    /*sort(points.begin(), points.end(), [](const Point &a, const Point &b)
+    { return a.x < b.x; });*/
+    // TODO: Possibly reconstruct UI
+}
+
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
@@ -74,20 +90,12 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     }
 }
 
-MainWindow::~MainWindow()
-{
-    delete ui;
-}
-
-
 void MainWindow::on_pushButton_clicked()
 {
     for(auto& l : listingVec) { // Update the seen amount into the Entires
         Entry* foundEntry = findEntry(l);
-        if(foundEntry == nullptr) {
-            std::cout << "Not found" << std::endl;
+        if(foundEntry == nullptr)
             continue;
-        }
 
         foundEntry->updateSeenAmount(foundEntry->seenAmount + l->txtAmount->text().toInt());
         selectFormlayout->removeRow(l);
@@ -98,3 +106,34 @@ void MainWindow::on_pushButton_clicked()
     newFile->writeCSV(entryVec);
 }
 
+auto greaterNumeric = [](const Entry* a, const Entry* b) {return a->seenAmount > b->seenAmount;};
+auto lesserNumeric = [](const Entry* a, const Entry* b) {return a->seenAmount < b->seenAmount;};
+auto greaterAlphabetic = [](const Entry* a, const Entry* b) {return a->characterName > b->characterName;};
+auto lesserAlphabetic = [](const Entry* a, const Entry* b) {return a->characterName < b->characterName;};
+
+void MainWindow::on_sortNumeric_clicked()
+{
+    ui->radioInvert->isChecked() ? sortEntries(greaterNumeric) : sortEntries(lesserNumeric);
+    /*sortEntries([](const Entry* a, const Entry* b)
+    { return a->seenAmount > b->seenAmount; }););*/
+}
+
+
+void MainWindow::on_SortAlphabetic_clicked()
+{
+    ui->radioInvert->isChecked() ? sortEntries(greaterAlphabetic) : sortEntries(lesserAlphabetic);
+    /*sortEntries([](const Entry* a, const Entry* b)
+    { return a->characterName > b->characterName; }););*/
+}
+
+MainWindow::~MainWindow()
+{
+    delete mainFormlayout;
+    delete selectFormlayout;
+    delete newFile;
+    for(Entry* entry : entryVec)
+        delete entry;
+    for(Listing* listing : listingVec)
+        delete listing;
+    delete ui;
+}

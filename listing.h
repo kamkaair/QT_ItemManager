@@ -11,7 +11,7 @@ class Listing : public QWidget
 {
     Q_OBJECT
 public:
-    Listing(QString charName, unsigned int inID);
+    Listing(const QString& charName, const unsigned int& inID);
 
     QString characterName;
     unsigned int addSeenAmount = 1;
