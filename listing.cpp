@@ -3,7 +3,6 @@
 #include <QLabel>
 #include <QPushButton>
 #include <QCheckBox>
-#include <iostream>
 
 Listing::Listing(const QString& charName, const unsigned int& inID) : characterName(charName), ID(inID)
 {
@@ -40,7 +39,6 @@ bool Listing::eventFilter(QObject *obj, QEvent *event)
     if (event->type() == QEvent::MouseButtonPress) {
         QMouseEvent *mouseEvent = static_cast<QMouseEvent*>(event);
         if(mouseEvent->button() == Qt::RightButton) {
-            qDebug() << "Mouse press on a widget: " << characterName;
             emit sendListing(this);
 
             // Return false to let the event continue propagating to the child widget itself.

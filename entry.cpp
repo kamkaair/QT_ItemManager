@@ -1,7 +1,5 @@
 #include "entry.h"
 
-#include <iostream>
-
 Entry::Entry(const QString& charName, const unsigned int& inAmountSeen, const unsigned int& inID)
     : characterName(charName), seenAmount(inAmountSeen), ID(inID)
 {

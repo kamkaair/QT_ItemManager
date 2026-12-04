@@ -2,7 +2,6 @@
 #include "ui_mainwindow.h"
 
 #include <array>
-#include <iostream>
 
 void MainWindow::AddEntry(Entry* inEntry) {
     Listing* newListing = findListing(inEntry);
@@ -19,7 +18,6 @@ void MainWindow::AddEntry(Entry* inEntry) {
 
     selectFormlayout->addRow(newListing);
     listingVec.push_back(newListing);
-    //std::cout << "Plus pressed: " << inEntry->characterName.toStdString() << std::endl;
 }
 
 void MainWindow::MinusEntry(Entry* inEntry) {
@@ -36,7 +34,6 @@ void MainWindow::MinusEntry(Entry* inEntry) {
 }
 
 void MainWindow::deleteListing(Listing* inList) {
-    //qDebug() << "Deleted listing: " << inList->characterName;
     selectFormlayout->removeRow(inList);
     auto find = std::find(listingVec.begin(), listingVec.end(), inList);
     if(find != listingVec.end())
@@ -44,22 +41,13 @@ void MainWindow::deleteListing(Listing* inList) {
 }
 
 void MainWindow::sortEntries(std::function<bool(const Entry* a, const Entry* b)> sortFunc) {
-    for(int i = 0; i < entryVec.size(); i++)
-        mainFormlayout->takeRow(0);
+    for(int i = 0; i < entryVec.size(); i++) // Deconstruct, sort and reconstruct
+        mainFormlayout->takeRow(0); // takeRow, so the Entry pointers are not touched
 
-    /*std::sort(entryVec.begin(), entryVec.end(), [](const Entry* a, const Entry* b)
-    { return a->seenAmount > b->seenAmount; });*/
     std::sort(entryVec.begin(), entryVec.end(), sortFunc);
 
     for(int i = 0; i < entryVec.size(); i++)
         mainFormlayout->addRow(entryVec[i]);
-
-    // TODO: either reorganize or delete UI entries
-    // TODO: std::sort
-    //sort(arr, arr + n, greater<int>());
-    /*sort(points.begin(), points.end(), [](const Point &a, const Point &b)
-    { return a.x < b.x; });*/
-    // TODO: Possibly reconstruct UI
 }
 
 MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWindow)
@@ -68,7 +56,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     mainFormlayout = new QFormLayout(ui->scrollAreaWidgetContent);
     selectFormlayout = new QFormLayout(ui->scrollAreaWidgetContentSelect);
 
-    const QString fileName = QCoreApplication::applicationDirPath() + "/items/charactersTest.csv";
+    const QString fileName = QCoreApplication::applicationDirPath() + "/items/characters.csv";
     newFile = new ReadFile(fileName); // Read lines from the csv file and construct entries from them
     std::vector<std::pair<QString, int>> readLines = newFile->getLines();
 
@@ -111,19 +99,18 @@ auto lesserNumeric = [](const Entry* a, const Entry* b) {return a->seenAmount < 
 auto greaterAlphabetic = [](const Entry* a, const Entry* b) {return a->characterName > b->characterName;};
 auto lesserAlphabetic = [](const Entry* a, const Entry* b) {return a->characterName < b->characterName;};
 
-void MainWindow::on_sortNumeric_clicked()
-{
+void MainWindow::on_sortNumeric_clicked() {
     ui->radioInvert->isChecked() ? sortEntries(greaterNumeric) : sortEntries(lesserNumeric);
-    /*sortEntries([](const Entry* a, const Entry* b)
-    { return a->seenAmount > b->seenAmount; }););*/
 }
 
-
-void MainWindow::on_SortAlphabetic_clicked()
-{
+void MainWindow::on_SortAlphabetic_clicked() {
     ui->radioInvert->isChecked() ? sortEntries(greaterAlphabetic) : sortEntries(lesserAlphabetic);
-    /*sortEntries([](const Entry* a, const Entry* b)
-    { return a->characterName > b->characterName; }););*/
+}
+
+void MainWindow::on_SearchBar_textEdited(const QString &arg1)
+{
+    for(Entry* entry : entryVec)
+        entry->characterName.contains(arg1, Qt::CaseInsensitive) ? entry->setVisible(true) : entry->setVisible(false);
 }
 
 MainWindow::~MainWindow()

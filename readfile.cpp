@@ -1,7 +1,6 @@
 #include "readfile.h"
 #include <QFile>
 #include <QTextStream>
-#include <QDebug>
 
 // https://qt.developpez.com/doc/5.15/qfile/
 ReadFile::ReadFile(const QString& inFileName) : fileName(inFileName) {
@@ -18,7 +17,6 @@ void ReadFile::readCSV() {
         QString line = in.readLine();
         std::pair<QString, int> data = entryPair(line);
         allLines.push_back(std::make_pair(data.first, data.second));
-        //qDebug() << data.first << " - " << data.second;
     }
 }
 
@@ -31,8 +29,6 @@ void ReadFile::writeCSV(std::vector<Entry*>& inEntries) {
     for(Entry* entry : inEntries) {
         out << entry->characterName << ',' << entry->seenAmount << '\n';
     }
-
-    //out << "Anna,30,Tampere\n";
     file.close();
 }
 

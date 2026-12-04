@@ -34,6 +34,8 @@ private slots:
 
     void on_SortAlphabetic_clicked();
 
+    void on_SearchBar_textEdited(const QString &arg1);
+
 private:
     QFormLayout* mainFormlayout;
     QFormLayout* selectFormlayout;
